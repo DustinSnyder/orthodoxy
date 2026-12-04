@@ -40,3 +40,13 @@ export const scripturePaths: ScripturePath[] = [
 ]
 
 export const liturgicDayUrl = 'https://www.antiochian.org/liturgicday'
+
+const liturgicDayAnchor = { date: '2026-01-24', id: 4443 }
+
+export function liturgicDayUrlForDate(date: Date): string {
+  const anchor = new Date(`${liturgicDayAnchor.date}T00:00:00Z`)
+  const current = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+  const days = Math.round((current - anchor.getTime()) / 86_400_000)
+  const id = liturgicDayAnchor.id + days
+  return id > 0 ? `${liturgicDayUrl}/${id}` : liturgicDayUrl
+}
