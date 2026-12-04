@@ -5,7 +5,7 @@ import { getIcon } from '../data/icons'
 import { currentChurchLesson, getChurchWeek } from '../data/lessons'
 import { usePrayerChecks, useStreak } from '../hooks/useProgress'
 import { useEffect, useMemo } from 'react'
-import { liturgicDayUrl } from '../data/scripture'
+import { liturgicDayUrlForDate } from '../data/scripture'
 import { simplifiedFastLabel } from '../data/fasting'
 import { saints } from '../data/saints'
 
@@ -19,6 +19,7 @@ export function Today() {
   const { todayChecks, toggle } = usePrayerChecks()
   const { streak, recordActivity } = useStreak()
   const liveFast = simplifiedFastLabel(today)
+  const officialLiturgicUrl = liturgicDayUrlForDate(today)
 
   useEffect(() => {
     recordActivity()
@@ -47,7 +48,9 @@ export function Today() {
           <div>
             <p className="text-sm text-orthodox-gold-light">{dateLabel}</p>
             <h1 className="font-display mt-1 text-3xl text-orthodox-ink md:text-4xl">Daily</h1>
-            <p className="mt-1 text-sm text-orthodox-cream/80">{entry.liturgicalNote}</p>
+            <p className="mt-1 text-sm text-orthodox-cream/80">
+              {inSample ? entry.liturgicalNote : 'Daily liturgics from the Antiochian Archdiocese'}
+            </p>
           </div>
           {streak > 0 && (
             <p className="inline-flex rounded-full bg-orthodox-gold/20 px-3 py-1 text-xs font-semibold text-orthodox-gold">
@@ -97,29 +100,36 @@ export function Today() {
           </div>
 
           <div>
-            <h2 className="font-display text-lg text-orthodox-gold">Scripture</h2>
-            <p className="mt-2 text-sm">
-              <span className="text-orthodox-gold-light">Epistle:</span> {entry.epistle}
+            <h2 className="font-display text-lg text-orthodox-gold">Daily Liturgics</h2>
+            <p className="mt-1 text-sm text-orthodox-cream/80">
+              Official readings, saints, fasting, and service texts from the Antiochian Archdiocese.
             </p>
-            <p className="mt-1 text-sm">
-              <span className="text-orthodox-gold-light">Gospel:</span> {entry.gospel}
-            </p>
+            <iframe
+              title="Antiochian daily liturgics"
+              src={officialLiturgicUrl}
+              loading="lazy"
+              className="mt-3 h-[720px] w-full rounded-xl border border-orthodox-gold/55 bg-white"
+            />
             <a
-              href={liturgicDayUrl}
+              href={officialLiturgicUrl}
               target="_blank"
               rel="noreferrer"
               className="tap-target mt-3 inline-flex rounded-full bg-orthodox-gold px-4 py-2 text-sm font-semibold text-orthodox-navy"
             >
-              Official liturgic day ↗
+              Open official liturgic day ↗
             </a>
             <p className="mt-2 text-xs text-orthodox-muted">
-              Sample mid-Sept 2026 data ships for offline study; always prefer the live Antiochian calendar.
+              If the embedded page does not load, use the official link above.
             </p>
           </div>
 
           <div>
             <h2 className="font-display text-lg text-orthodox-gold">Saints of the day</h2>
-            {daySaints.length > 0 ? (
+            {!inSample ? (
+              <p className="mt-1 text-sm text-orthodox-cream/80">
+                See today’s saints in the official Daily Liturgics above.
+              </p>
+            ) : daySaints.length > 0 ? (
               <ul className="mt-2 space-y-3">
                 {daySaints.map((s) => {
                   const sIcon = s.iconId ? getIcon(s.iconId) : undefined
