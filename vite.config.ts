@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/orthodoxy/',
+  base: '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -20,8 +20,8 @@ export default defineConfig({
         background_color: '#c9a227',
         display: 'standalone',
         orientation: 'portrait-primary',
-        start_url: '/orthodoxy/',
-        scope: '/orthodoxy/',
+        start_url: '/',
+        scope: '/',
         lang: 'en',
         categories: ['education', 'lifestyle'],
         icons: [
@@ -45,7 +45,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json}'],
-        navigateFallback: '/orthodoxy/index.html',
+        navigateFallback: '/index.html',
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/commons\.wikimedia\.org\/.*/i,
